@@ -1,0 +1,18 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+mail:
+  imap:
+    host: imap.gmail.com
+    port: 993
+    username: nipunimadushani52@gmail.com
+    password: iggi datm foen qitg
+
+#email:
+#  subject-keywords:
+#    - tour details
+#    - flight info
+#    - booking confirmation
+#    - vaccination
