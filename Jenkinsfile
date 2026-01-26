@@ -54,8 +54,8 @@ pipeline {
         stage('Docker Run') {
             steps {
                 bat '''
-                docker stop %APP_NAME% || exit 0
-                docker rm %APP_NAME% || exit 0
+                docker stop %APP_NAME% || echo "Container not running"
+                docker rm %APP_NAME% || echo "Container not found"
                 docker run -d --name %APP_NAME% -p 8096:8096 %DOCKER_IMAGE%:latest
                 '''
             }
