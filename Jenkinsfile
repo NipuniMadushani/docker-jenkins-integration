@@ -25,13 +25,13 @@ pipeline {
             }
         }
 
-        stage('Docker Login') {
+/*         stage('Docker Login') {
             steps {
                 withCredentials([string(credentialsId: 'dockerhub-creds', variable: 'DOCKER_TOKEN')]) {
                     bat 'echo %DOCKER_TOKEN% | docker login -u nipuni1994 --password-stdin'
                 }
             }
-        }
+        } */
 
         stage('Docker Build') {
             steps {
