@@ -9,11 +9,9 @@ pipeline {
     environment {
         APP_NAME = "email-service"
         DOCKER_IMAGE = "nipuni1994/email-filter-jenkins-docker-aws"
-        DOCKER_CREDENTIALS_ID = "dockerhub-creds"
     }
 
     stages {
-
         stage('Checkout Code') {
             steps {
                 git branch: 'main',
@@ -29,12 +27,8 @@ pipeline {
 
         stage('Docker Login') {
             steps {
-                withCredentials([usernamePassword(
-                    credentialsId: env.DOCKER_CREDENTIALS_ID,
-                    usernameVariable: 'DOCKER_USER',
-                    passwordVariable: 'DOCKER_PASS'
-                )]) {
-                    bat 'echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin'
+                withCredentials([string(credentialsId: 'dockerhub-creds', variable: 'DOCKER_TOKEN')]) {
+                    bat 'echo %DOCKER_TOKEN% | docker login -u nipuni1994 --password-stdin'
                 }
             }
         }
