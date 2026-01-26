@@ -27,12 +27,6 @@ pipeline {
             }
         }
 
-        stage('Docker Build') {
-            steps {
-                bat 'docker build -t %DOCKER_IMAGE%:latest .'
-            }
-        }
-
         stage('Docker Login') {
             steps {
                 withCredentials([usernamePassword(
@@ -40,8 +34,14 @@ pipeline {
                     usernameVariable: 'DOCKER_USER',
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
-                    bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
+                    bat 'echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin'
                 }
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                bat 'docker build -t %DOCKER_IMAGE%:latest .'
             }
         }
 
@@ -59,15 +59,6 @@ pipeline {
                 docker run -d --name %APP_NAME% -p 8096:8096 %DOCKER_IMAGE%:latest
                 '''
             }
-        }
-    }
-
-    post {
-        success {
-            echo '✅ CI/CD Pipeline executed successfully'
-        }
-        failure {
-            echo '❌ Pipeline failed'
         }
     }
 }
