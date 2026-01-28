@@ -29,7 +29,7 @@ pipeline {
         stage('Docker Login') {
             steps {
                 withCredentials([usernamePassword(
-                    credentialsId: 'jenkins-ci', // Jenkins credential ID
+                    credentialsId: 'jenkins-ci-new', // Jenkins credential ID
                     usernameVariable: 'DOCKER_USER',
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
